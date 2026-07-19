@@ -1,6 +1,6 @@
 # ChatSphere 💬
 
-**A real-time, WhatsApp-style group chat application.**
+**A real-time, Group chat application.**
 
 Built with a Node.js/Express backend, native WebSockets for real-time messaging, and a plain HTML/CSS/JavaScript frontend — no frameworks, no build step.
 
