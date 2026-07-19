@@ -1,0 +1,20 @@
+{
+  "name": "chatsphere-backend",
+  "version": "1.0.0",
+  "description": "ChatSphere - Real-time Group Chat backend (Express + ws). Developed by Ojash Singh.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

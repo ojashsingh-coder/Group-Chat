@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChatSphere — Group Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Animated live background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Boot / loading skeleton -->
+  <div id="bootLoader" class="boot-loader">
+    <div class="boot-ring"></div>
+    <p>Connecting to ChatSphere…</p>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+
+    <!-- ============ LEFT NAV RAIL (WhatsApp-style) ============ -->
+    <nav class="nav-rail" id="navRail">
+      <div class="nav-rail-top">
+        <button class="nav-icon active" id="navChats" title="Chats">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>
+        </button>
+        <button class="nav-icon" id="navStatus" title="Status">
+          <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        </button>
+        <button class="nav-icon" id="navCommunities" title="Communities">
+          <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M12 2 2 7l10 5 10-5Zm-7 8.2V16c0 1.7 3.1 4 7 4s7-2.3 7-4v-5.8L12 15Z"/></svg>
+        </button>
+        <button class="nav-icon" id="navCalls" title="Calls">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1Z"/></svg>
+        </button>
+      </div>
+      <div class="nav-rail-bottom">
+        <button class="icon-btn nav-icon" id="themeToggle" title="Settings">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 4.5a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1.5a1 1 0 0 1-1 1Zm0 15a1 1 0 0 1 1 1V22a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h1.5a1 1 0 0 1 1 1Zm17.5-1a1 1 0 1 1 0 2h-1.5a1 1 0 1 1 0-2H22ZM6.34 6.34a1 1 0 0 1-1.41 0L3.87 5.28a1 1 0 1 1 1.41-1.41l1.06 1.06a1 1 0 0 1 0 1.41Zm12.73 12.73a1 1 0 0 1-1.41 0l-1.06-1.06a1 1 0 1 1 1.41-1.41l1.06 1.06a1 1 0 0 1 0 1.41ZM6.34 17.66a1 1 0 0 1 0 1.41l-1.06 1.06a1 1 0 1 1-1.41-1.41l1.06-1.06a1 1 0 0 1 1.41 0Zm12.73-12.73a1 1 0 0 1 0 1.41L18 7.4A1 1 0 1 1 16.6 6l1.06-1.06a1 1 0 0 1 1.41 0ZM12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10Z"/></svg>
+        </button>
+        <button class="avatar avatar-btn" id="meAvatarBtn" title="Switch demo user">
+          <span id="meInitials">OS</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-top">
+        <div class="brand">
+          <h1>ChatSphere</h1>
+          <span class="brand-sub">by Ojash Singh</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="icon-btn" id="newGroupBtn" title="New group">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M12 5a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H6a1 1 0 1 1 0-2h5V6a1 1 0 0 1 1-1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" class="search-icon"><path fill="currentColor" d="m21.71 20.29-3.4-3.39A9 9 0 1 0 16.9 18.3l3.39 3.4a1 1 0 0 0 1.42-1.41ZM11 18a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z"/></svg>
+        <input type="text" id="searchInput" placeholder="Search groups or messages" autocomplete="off" />
+      </div>
+
+      <div class="group-list" id="groupList">
+        <!-- group items injected by app.js -->
+        <div class="skeleton-list">
+          <div class="skeleton-item"></div>
+          <div class="skeleton-item"></div>
+          <div class="skeleton-item"></div>
+          <div class="skeleton-item"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ CHAT AREA ============ -->
+    <main class="chat-area" id="chatArea">
+
+      <!-- Empty state when no group selected -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glow"></div>
+        <svg viewBox="0 0 24 24" width="72" height="72"><path fill="currentColor" opacity=".85" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>
+        <h2>ChatSphere</h2>
+        <p>Select a group from the sidebar to start chatting</p>
+        <span class="empty-credit">Developed by Ojash Singh</span>
+      </div>
+
+      <!-- Active chat window -->
+      <div class="chat-window" id="chatWindow" hidden>
+        <header class="chat-header">
+          <button class="icon-btn back-btn" id="backBtn" title="Back">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.7 4.3a1 1 0 0 1 0 1.4L9.42 12l6.3 6.3a1 1 0 1 1-1.42 1.4l-7-7a1 1 0 0 1 0-1.4l7-7a1 1 0 0 1 1.42 0Z"/></svg>
+          </button>
+          <div class="chat-header-avatar" id="chatHeaderAvatar"></div>
+          <div class="chat-header-info" id="chatHeaderInfo">
+            <h3 id="chatHeaderName">Group name</h3>
+            <p id="chatHeaderSub">tap for group info</p>
+          </div>
+          <div class="chat-header-actions">
+            <button class="icon-btn" id="searchInChatBtn" title="Search messages">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="m21.71 20.29-3.4-3.39A9 9 0 1 0 16.9 18.3l3.39 3.4a1 1 0 0 0 1.42-1.41ZM11 18a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z"/></svg>
+            </button>
+            <button class="icon-btn" id="groupInfoBtn" title="Group info">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20Zm1 15h-2v-6h2Zm0-8h-2V7h2Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-search-bar" id="chatSearchBar" hidden>
+          <input type="text" id="chatSearchInput" placeholder="Search in this chat…" />
+          <button id="chatSearchClose" class="icon-btn">✕</button>
+        </div>
+
+        <div class="messages" id="messagesEl">
+          <div class="day-divider"><span>Today</span></div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator" hidden>
+          <span class="typing-name" id="typingName"></span>
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="reply-preview" id="replyPreview" hidden>
+          <div class="reply-preview-bar"></div>
+          <div class="reply-preview-body">
+            <strong id="replyPreviewName"></strong>
+            <span id="replyPreviewText"></span>
+          </div>
+          <button id="replyPreviewClose" class="icon-btn">✕</button>
+        </div>
+
+        <footer class="composer">
+          <button class="icon-btn" id="emojiBtn" title="Emoji">
+            <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20Zm-3.5 6.5A1.5 1.5 0 1 1 8.5 8.5a1.5 1.5 0 0 1 0 0ZM12 17.5c-2.49 0-4.6-1.53-5.36-3.68a.75.75 0 0 1 1.4-.55A4.51 4.51 0 0 0 12 16a4.51 4.51 0 0 0 3.96-2.73a.75.75 0 1 1 1.4.55A5.99 5.99 0 0 1 12 17.5Zm3.5-7.5A1.5 1.5 0 1 1 15.5 8.5a1.5 1.5 0 0 1 0 0Z"/></svg>
+          </button>
+          <button class="icon-btn" id="attachBtn" title="Attach">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16.5 6.5v9a4.5 4.5 0 1 1-9 0v-10a3 3 0 1 1 6 0v9a1.5 1.5 0 1 1-3 0v-8h-1.5v8a3 3 0 1 0 6 0v-9a4.5 4.5 0 1 0-9 0v10a6 6 0 1 0 12 0v-9Z"/></svg>
+          </button>
+          <div class="emoji-picker" id="emojiPicker" hidden></div>
+          <div class="attach-menu" id="attachMenu" hidden>
+            <button data-type="IMAGE">🖼️ Image</button>
+            <button data-type="PDF">📄 PDF</button>
+            <button data-type="DOCUMENT">📁 Document</button>
+          </div>
+          <div class="input-wrap">
+            <textarea id="messageInput" rows="1" placeholder="Type a message"></textarea>
+          </div>
+          <button class="send-btn" id="sendBtn" title="Send">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3.4 20.6a1 1 0 0 0 1.06.23l16-6.83a1 1 0 0 0 0-1.83l-16-6.9a1 1 0 0 0-1.38 1.15L5.6 12L3.08 19.5a1 1 0 0 0 .32 1.1Z"/></svg>
+          </button>
+        </footer>
+      </div>
+    </main>
+
+    <!-- ============ GROUP INFO PANEL ============ -->
+    <aside class="info-panel" id="infoPanel" hidden>
+      <header class="info-panel-header">
+        <button class="icon-btn" id="closeInfoBtn">✕</button>
+        <h3>Group info</h3>
+      </header>
+      <div class="info-panel-body" id="infoPanelBody"></div>
+    </aside>
+  </div>
+
+  <!-- ============ NEW GROUP MODAL ============ -->
+  <div class="modal-overlay" id="newGroupOverlay" hidden>
+    <div class="modal glass-panel">
+      <h3>Create new group</h3>
+      <label class="field-label">Group name</label>
+      <input type="text" id="newGroupName" placeholder="e.g. Hackathon Squad" />
+      <label class="field-label">Description</label>
+      <input type="text" id="newGroupDesc" placeholder="What's this group about?" />
+      <label class="field-label">Add members</label>
+      <div class="member-picker" id="memberPicker"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelNewGroup">Cancel</button>
+        <button class="btn-primary" id="confirmNewGroup">Create group</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
